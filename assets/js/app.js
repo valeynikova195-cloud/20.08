@@ -17,6 +17,18 @@
   function saveState() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     updateProgress();
+    updateChecklistResetButton();
+  }
+
+  function updateChecklistResetButton() {
+    var btn = document.getElementById("reset-checklist");
+    if (!btn) return;
+
+    var hasChecked = document.querySelectorAll(".checklist[data-checklist] li.checked").length > 0;
+    btn.disabled = !hasChecked;
+    btn.title = hasChecked
+      ? "Сбросить все отмеченные пункты"
+      : "Сначала отметьте хотя бы один пункт";
   }
 
   function totalItems() {
@@ -190,7 +202,6 @@
     document.getElementById("reset-progress").addEventListener("click", function () {
       if (!confirm("Сбросить весь прогресс? Это действие нельзя отменить.")) return;
       state = { days: {}, checklist: {} };
-      saveState();
       document.querySelectorAll(".day.done").forEach(function (el) {
         el.classList.remove("done");
         var cb = el.querySelector(".day-checkbox");
@@ -199,6 +210,7 @@
       document.querySelectorAll(".checklist li.checked").forEach(function (el) {
         el.classList.remove("checked");
       });
+      saveState();
     });
 
     document.getElementById("print-btn").addEventListener("click", function () {
@@ -245,5 +257,6 @@
     initChecklist();
     initActions();
     updateProgress();
+    updateChecklistResetButton();
   });
 })();

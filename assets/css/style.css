@@ -678,9 +678,28 @@ li {
 }
 
 .button-ghost {
-  background: rgba(255, 255, 255, 0.15);
-  color: white;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: #fff;
+  color: var(--green);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+.button-ghost:hover {
+  background: #f6d7a7;
+  color: #1f2a24;
+}
+
+.button:disabled,
+.button-ghost:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.button:disabled:hover,
+.button-ghost:disabled:hover {
+  background: #fff;
+  color: var(--green);
+  transform: none;
 }
 
 .button-sm {
