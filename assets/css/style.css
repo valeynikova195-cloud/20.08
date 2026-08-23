@@ -737,8 +737,13 @@ li {
 .section-toolbar {
   display: flex;
   justify-content: flex-end;
+  flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 16px;
+}
+
+.checklist-print-meta {
+  display: none;
 }
 
 /* ── Print ── */
@@ -768,6 +773,73 @@ li {
   .checklist li.checked {
     opacity: 1;
     text-decoration: none;
+  }
+
+  body.print-checklist .topbar,
+  body.print-checklist .sidebar,
+  body.print-checklist .sidebar-overlay,
+  body.print-checklist .welcome-overlay,
+  body.print-checklist .back-to-top,
+  body.print-checklist .page > :not(#checklist) {
+    display: none !important;
+  }
+
+  body.print-checklist,
+  body.print-checklist .page {
+    background: #fff;
+    margin: 0 !important;
+    max-width: none !important;
+    padding: 0;
+  }
+
+  body.print-checklist #checklist {
+    display: block !important;
+    background: #fff;
+    color: #1f2a24;
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+  }
+
+  body.print-checklist #checklist h2 {
+    color: #315f4b;
+    margin-bottom: 12px;
+  }
+
+  body.print-checklist .section-num {
+    display: none;
+  }
+
+  body.print-checklist .checklist-screen-note {
+    display: none;
+  }
+
+  body.print-checklist .checklist-print-meta {
+    display: block;
+    margin: 0 0 22px;
+    font-size: 16px;
+    color: #1f2a24;
+  }
+
+  body.print-checklist .checklist li,
+  body.print-checklist .green-section .checklist li {
+    background: #fff;
+    border: 1px solid #c5d0c8;
+    color: #1f2a24;
+    opacity: 1;
+    text-decoration: none;
+    break-inside: avoid;
+  }
+
+  body.print-checklist .checklist li::before,
+  body.print-checklist .green-section .checklist li::before,
+  body.print-checklist .checklist li.checked::before,
+  body.print-checklist .green-section .checklist li.checked::before {
+    content: "";
+    background: #fff;
+    color: transparent;
+    border: 2px solid #315f4b;
   }
 }
 

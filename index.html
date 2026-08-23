@@ -515,11 +515,13 @@
     </section>
 
     <section class="section green-section" id="checklist">
-      <h2>11. Ежедневный чек-лист</h2>
-      <p>Отмечайте пункты каждый день. Нажмите «Сбросить чек-лист», чтобы начать новый день.</p>
+      <h2><span class="section-num">11. </span>Ежедневный чек-лист</h2>
+      <p class="checklist-screen-note">Отмечайте пункты каждый день. Можно сбросить список или распечатать его на бумаге.</p>
       <div class="section-toolbar">
+        <button class="button button-sm button-ghost" id="print-checklist">Распечатать чек-лист</button>
         <button class="button button-sm button-ghost" id="reset-checklist">Сбросить чек-лист</button>
       </div>
+      <p class="checklist-print-meta">Дата: ______________</p>
       <ul class="checklist" data-checklist>
         <li>Я ела белок минимум 2–3 раза в день.</li>
         <li>Я добавила овощи хотя бы в 2 приёма пищи.</li>

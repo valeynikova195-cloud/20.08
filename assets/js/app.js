@@ -205,6 +205,21 @@
       window.print();
     });
 
+    document.getElementById("print-checklist").addEventListener("click", function () {
+      var previousTitle = document.title;
+      document.body.classList.add("print-checklist");
+      document.title = "Ежедневный чек-лист";
+
+      function restore() {
+        document.body.classList.remove("print-checklist");
+        document.title = previousTitle;
+        window.removeEventListener("afterprint", restore);
+      }
+
+      window.addEventListener("afterprint", restore);
+      window.print();
+    });
+
     document.getElementById("reset-checklist").addEventListener("click", function () {
       document.querySelectorAll(".checklist[data-checklist] li.checked").forEach(function (el) {
         el.classList.remove("checked");
