@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<!-- saved from url=(0065)file:///C:/Users/User/Desktop/%D0%9A%D0%A3%D0%A0%D0%A1/index.html -->
+<html lang="ru"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Практический гайд по восстановлению чувствительности к инсулину: питание, движение, сон и 14-дневный план.">
+  <title>Гайд: Восстановление чувствительности к инсулину</title>
+  <link rel="stylesheet" href="./Гайд_ Восстановление чувствительности к инсулину_files/style.css">
+  <script>
+    (function () {
+      var saved = localStorage.getItem("insulin-guide-theme");
+      var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (saved === "dark" || (!saved && prefersDark)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <style>
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #1a2420;
+      --dark: #e8ede9;
+      --green: #6aad88;
+      --light-green: #2d4035;
+      --cream: #232c28;
+      --accent: #d4a055;
+      --text: #b8c5bc;
+      --white: #2a3330;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      --border: #3a4840;
+      --muted: #8a9a90;
+    }
+
+    [data-theme="dark"] body {
+      background: linear-gradient(180deg, #1a2420 0%, #1e2a24 100%);
+    }
+
+    [data-theme="dark"] .topbar {
+      background: rgba(26, 36, 32, 0.92);
+      border-bottom-color: var(--border);
+    }
+
+    [data-theme="dark"] .sidebar {
+      background: rgba(26, 36, 32, 0.95);
+      border-right-color: var(--border);
+    }
+
+    [data-theme="dark"] .hero {
+      background:
+        radial-gradient(circle at top right, rgba(212, 160, 85, 0.15), transparent 35%),
+        linear-gradient(135deg, #2a3330 0%, #1e2a24 100%);
+    }
+
+    [data-theme="dark"] .lead,
+    [data-theme="dark"] .welcome-modal p,
+    [data-theme="dark"] .footer,
+    [data-theme="dark"] .welcome-actions label {
+      color: var(--muted);
+    }
+
+    [data-theme="dark"] .card,
+    [data-theme="dark"] .checklist li {
+      background: #323d38;
+      border-color: var(--border);
+    }
+
+    [data-theme="dark"] .day {
+      background: var(--white);
+    }
+
+    [data-theme="dark"] .recipe {
+      background: var(--light-green);
+    }
+
+    [data-theme="dark"] .warning {
+      background: #3d3020;
+      border-color: #6b5230;
+      color: #e8c890;
+    }
+
+    [data-theme="dark"] .icon-btn {
+      background: var(--white);
+      border-color: var(--border);
+    }
+
+    [data-theme="dark"] .welcome-overlay {
+      background: rgba(0, 0, 0, 0.75);
+    }
+
+    [data-theme="dark"] .welcome-features {
+      background: var(--cream);
+    }
+
+    [data-theme="dark"] .hero-card {
+      background: #141c18;
+      border: 1px solid var(--border);
+    }
+
+    [data-theme="dark"] .green-section {
+      background: linear-gradient(135deg, #2a5040, #1a2420);
+    }
+
+    [data-theme="dark"] .nav-list a:hover,
+    [data-theme="dark"] .nav-list a.active,
+    [data-theme="dark"] .icon-btn:hover,
+    [data-theme="dark"] .checklist li:hover,
+    [data-theme="dark"] .button-outline:hover {
+      background: var(--light-green);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Приветственный экран -->
+  <div class="welcome-overlay" id="welcome-overlay" role="dialog" aria-labelledby="welcome-title" aria-modal="true" aria-hidden="false">
+    <div class="welcome-modal">
+      <div class="welcome-icon" aria-hidden="true">🌿</div>
+      <h2 id="welcome-title">Добро пожаловать!</h2>
+      <p>
+        Этот гайд поможет вам мягко выстроить привычки для восстановления чувствительности к инсулину —
+        без жёстких запретов и перегрузки.
+      </p>
+      <ul class="welcome-features">
+        <li>Читайте разделы в удобном порядке через меню слева</li>
+        <li>Отмечайте этапы 14-дневного плана по мере выполнения</li>
+        <li>Используйте ежедневный чек-лист — прогресс сохранится в браузере</li>
+        <li>Распечатайте гайд, если удобнее работать на бумаге</li>
+      </ul>
+      <div class="welcome-actions">
+        <button class="button" id="welcome-start">Начать с первого шага</button>
+        <button class="button button-outline" id="welcome-close">Продолжить без подсказки</button>
+        <label>
+          <input type="checkbox" id="welcome-dont-show">
+          Больше не показывать
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Верхняя панель -->
+  <header class="topbar visible" id="topbar">
+    <button class="icon-btn" id="menu-btn" aria-label="Открыть меню">☰</button>
+    <span class="topbar-brand">Гайд: инсулин</span>
+    <div class="topbar-actions">
+      <div class="progress-mini">
+        <span>Прогресс</span>
+        <div class="progress-mini-bar"><div class="progress-mini-fill" style="width: 0%;"></div></div>
+        <span class="progress-percent">0%</span>
+      </div>
+      <button class="icon-btn" id="theme-btn" aria-label="Включить тёмную тему" title="Тёмная тема">🌙</button>
+      <button class="icon-btn" id="print-btn" aria-label="Печать" title="Распечатать">🖨</button>
+    </div>
+  </header>
+
+  <!-- Боковое меню -->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <nav class="sidebar" id="sidebar" aria-label="Навигация по разделам">
+    <ul class="nav-list">
+      <li><a href="file:///C:/Users/User/Desktop/%D0%9A%D0%A3%D0%A0%D0%A1/index.html#start" class="active">1. Простыми словами</a></li>
+      <li><a href="file:///C:/Users/User/Desktop/%D0%9A%D0%A3%D0%A0%D0%A1/index.html#signs" class="">2. Признаки</a></li>
+      <li><a href="file:///C:/Users/User/Desktop/%D0%9A%D0%A3%D0%A0%D0%A1/index.html#pillars">3. Опоры восстановления</a></li>
+      <li><a href="file:///C:/Users/User/Desktop/%D0%9A%D0%A3%D0%A0%D0%A1/index.html#plate">4. Правило тарелки</a></li>
+      <li><a href="file:///C:/Users/User/Desktop/%D0%9A%D0%A3%D0%A0%D0%A1/index.html#add">5. Что добавить</a></li>
+      <li><a href="file:///C:/Users/User/Desktop/%D0%9A%D0%A3%D0%A0%D0%A1/index.html#reduce">6. Что уменьшить</a></li>
+      <li><a href="file:///C:/Users/User/Desktop/%D0%9A%D0%A3%D0%A0%D0%A1/index.html#movement">7. Движение</a></li>
+      <li><a href="file:///C:/Users/User/Desktop/%D0%9A%D0%A3%D0%A0%D0%A1/index.html#sleep">8. Сон</a></li>
+      <li><a href="file:///C:/Users/User/Desktop/%D0%9A%D0%A3%D0%A0%D0%A1/index.html#meals">9. Примеры блюд</a></li>
+      <li><a href="file:///C:/Users/User/Desktop/%D0%9A%D0%A3%D0%A0%D0%A1/index.html#plan">10. План 14 дней</a></li>
+      <li><a href="file:///C:/Users/User/Desktop/%D0%9A%D0%A3%D0%A0%D0%A1/index.html#checklist">11. Чек-лист</a></li>
+      <li><a href="file:///C:/Users/User/Desktop/%D0%9A%D0%A3%D0%A0%D0%A1/index.html#mistakes">12. Ошибки</a></li>
+      <li><a href="file:///C:/Users/User/Desktop/%D0%9A%D0%A3%D0%A0%D0%A1/index.html#formula">13. Формула успеха</a></li>
+      <li><a href="file:///C:/Users/User/Desktop/%D0%9A%D0%A3%D0%A0%D0%A1/index.html#final">Финал</a></li>
+    </ul>
+  </nav>
+
+  <button class="back-to-top visible" id="back-to-top" aria-label="Наверх">↑</button>
+
+  <div class="page">
+
+    <section class="hero">
+      <div>
+        <div class="badge">Практический гайд простым языком</div>
+        <h1>Восстановление чувствительности к инсулину</h1>
+        <p class="lead">
+          Мягкая система для тех, кто хочет вернуть телу способность спокойно использовать энергию из еды,
+          уменьшить тягу к сладкому, стабилизировать аппетит и чувствовать себя легче.
+        </p>
+        <div class="hero-actions">
+          <a href="file:///C:/Users/User/Desktop/%D0%9A%D0%A3%D0%A0%D0%A1/index.html#start" class="button">Начать с первого шага</a>
+          <a href="file:///C:/Users/User/Desktop/%D0%9A%D0%A3%D0%A0%D0%A1/index.html#plan" class="button button-outline">Перейти к 14-дневному плану</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>Что внутри гайда</h3>
+        <ul class="hero-list">
+          <li>Простое объяснение: что происходит с телом</li>
+          <li>Питание без жёстких запретов</li>
+          <li>Движение без изнурения</li>
+          <li>Сон, стресс и режим дня</li>
+          <li>Интерактивный план на 14 дней</li>
+          <li>Чек-лист с сохранением прогресса</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Панель прогресса -->
+    <div class="progress-panel">
+      <div class="progress-panel-text">
+        <strong>Ваш прогресс</strong>
+        <p id="progress-label" style="margin: 6px 0 0; font-size: 15px;">0 из 15 пунктов выполнено</p>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar"><div class="progress-bar-fill" style="width: 0%;"></div></div>
+      </div>
+      <div class="progress-percent">0%</div>
+      <button class="button button-sm button-outline" id="reset-progress">Сбросить</button>
+    </div>
+
+    <section class="section soft" id="start">
+      <h2>1. Что это значит простыми словами</h2>
+      <p>
+        Представьте, что еда — это топливо. После еды часть этого топлива должна попасть в клетки,
+        чтобы дать вам силы. Но иногда клетки будто «плохо слышат» сигнал: топливо остаётся в крови,
+        а организм просит ещё еды, особенно сладкого и мучного.
+      </p>
+      <p>
+        Задача восстановления — не воевать с телом, а снова научить его спокойно принимать энергию.
+        Для этого нужны понятные действия: регулярная еда, больше клетчатки, достаточно белка,
+        мягкое движение, сон и снижение перегрузки.
+      </p>
+      <div class="quote">
+        Главная идея: не «сесть на диету», а создать условия, в которых тело снова работает спокойно.
+      </div>
+      <div class="warning">
+        Важно: этот гайд носит образовательный характер. Если у вас уже есть диагноз, вы принимаете лекарства,
+        беременны, кормите грудью или чувствуете выраженную слабость, обязательно согласуйте изменения с врачом.
+      </div>
+    </section>
+
+    <section class="section" id="signs">
+      <h2>2. Признаки, что телу может быть трудно справляться с едой</h2>
+      <div class="grid">
+        <div class="card">
+          <strong>Тянет на сладкое</strong>
+          Особенно после еды, вечером или на фоне усталости.
+        </div>
+        <div class="card">
+          <strong>Сонливость после еды</strong>
+          После обеда хочется лечь, тяжело думать и работать.
+        </div>
+        <div class="card">
+          <strong>Голод приходит быстро</strong>
+          Вы поели, но через 1–2 часа снова хочется перекусить.
+        </div>
+        <div class="card">
+          <strong>Сложно снижать вес</strong>
+          Даже при ограничениях результат идёт медленно.
+        </div>
+        <div class="card">
+          <strong>Талия увеличивается</strong>
+          Живот становится основной зоной накопления.
+        </div>
+        <div class="card">
+          <strong>Энергия нестабильна</strong>
+          То подъём, то резкий спад сил в течение дня.
+        </div>
+      </div>
+    </section>
+
+    <section class="section green-section" id="pillars">
+      <h2>3. Пять главных опор восстановления</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="number">1</div>
+          <strong>Еда без резких скачков</strong>
+          Собираем тарелку так, чтобы энергия поступала плавно.
+        </div>
+        <div class="card">
+          <div class="number">2</div>
+          <strong>Движение каждый день</strong>
+          Мышцы помогают телу использовать энергию.
+        </div>
+        <div class="card">
+          <div class="number">3</div>
+          <strong>Сон</strong>
+          Недосып усиливает тягу к быстрым перекусам.
+        </div>
+        <div class="card">
+          <div class="number">4</div>
+          <strong>Спокойный режим</strong>
+          Нерегулярная еда и хаос усиливают нагрузку.
+        </div>
+        <div class="card">
+          <div class="number">5</div>
+          <strong>Меньше стресса</strong>
+          Перегрузка часто ведёт к перееданию и усталости.
+        </div>
+        <div class="card">
+          <div class="number">6</div>
+          <strong>Постепенность</strong>
+          Маленькие шаги работают лучше, чем жёсткий старт.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="plate">
+      <h2>4. Правило тарелки</h2>
+      <p>
+        Самый простой способ начать — не считать каждую крошку, а правильно собрать тарелку.
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <strong>Половина тарелки</strong>
+          Овощи: свежие, тушёные, запечённые. Они дают объём, сытость и помогают энергии поступать мягче.
+        </div>
+        <div class="card">
+          <strong>Четверть тарелки</strong>
+          Белковая часть: рыба, птица, яйца, творог, бобовые, нежирное мясо.
+        </div>
+        <div class="card">
+          <strong>Четверть тарелки</strong>
+          Медленные гарниры: гречка, бурый рис, киноа, цельнозерновой хлеб, чечевица.
+        </div>
+        <div class="card">
+          <strong>Немного полезного жира</strong>
+          Оливковое масло, авокадо, орехи, семена. Главное — не превращать «немного» в много.
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft" id="add">
+      <h2>5. Что добавить в питание</h2>
+      <ul class="tips-list">
+        <li>Овощи в каждый основной приём пищи.</li>
+        <li>Белок на завтрак, обед и ужин.</li>
+        <li>Крупы и хлеб — лучше цельные, а не белые и сладкие.</li>
+        <li>Ягоды и фрукты — лучше после еды, а не вместо еды.</li>
+        <li>Вода в течение дня.</li>
+        <li>Орехи и семена маленькими порциями.</li>
+        <li>Домашняя еда чаще, чем готовые сладкие перекусы.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="reduce">
+      <h2>6. Что лучше уменьшить</h2>
+      <p>
+        Не нужно запрещать себе всё. Но есть продукты, которые чаще всего мешают восстановлению,
+        потому что быстро дают много энергии и быстро снова вызывают голод.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <strong>Сладкие напитки</strong>
+          Соки, газировка, сладкий чай, сиропы в кофе.
+        </div>
+        <div class="card">
+          <strong>Белая выпечка</strong>
+          Булочки, печенье, слойки, сладкие завтраки.
+        </div>
+        <div class="card">
+          <strong>Частые перекусы</strong>
+          Особенно «на автомате»: конфеты, сухарики, батончики.
+        </div>
+        <div class="card">
+          <strong>Поздний плотный ужин</strong>
+          Особенно если после него сразу лечь спать.
+        </div>
+        <div class="card">
+          <strong>Еда без белка</strong>
+          Например, только кофе и булочка — это быстрый голод.
+        </div>
+        <div class="card">
+          <strong>Алкоголь</strong>
+          Он ухудшает сон и часто усиливает аппетит.
+        </div>
+      </div>
+    </section>
+
+    <section class="section green-section" id="movement">
+      <h2>7. Движение: самый мягкий способ помочь телу</h2>
+      <p>
+        Вам не обязательно сразу идти в спортзал. Начните с ходьбы. Особенно полезна спокойная прогулка
+        после еды — даже 10–15 минут могут стать хорошей привычкой.
+      </p>
+      <ul>
+        <li>После завтрака — 5–10 минут ходьбы.</li>
+        <li>После обеда — короткая прогулка или подъём по лестнице.</li>
+        <li>После ужина — спокойная прогулка вместо дивана.</li>
+        <li>2–3 раза в неделю — простые упражнения для мышц: приседания у стула, отжимания от стены, лёгкая резинка.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="sleep">
+      <h2>8. Сон и вечерний режим</h2>
+      <p>
+        Когда сна мало, телу сложнее держать ровный аппетит. Чаще хочется сладкого, мучного и быстрых перекусов.
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <strong>За 2–3 часа до сна</strong>
+          Сделайте ужин легче: белок, овощи, немного гарнира.
+        </div>
+        <div class="card">
+          <strong>За 1 час до сна</strong>
+          Уберите яркий экран, новости и тяжёлые разговоры.
+        </div>
+        <div class="card">
+          <strong>Перед сном</strong>
+          Тёплый душ, спокойное дыхание, приглушённый свет.
+        </div>
+        <div class="card">
+          <strong>Утром</strong>
+          Свет, вода, завтрак с белком — это помогает настроить день.
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft" id="meals">
+      <h2>9. Примеры простых приёмов пищи</h2>
+      <div class="recipe">
+        <h3>Завтрак 1</h3>
+        <p>Омлет с овощами, кусочек цельнозернового хлеба, зелень, чай без сахара.</p>
+      </div>
+      <div class="recipe">
+        <h3>Завтрак 2</h3>
+        <p>Творог или греческий йогурт без сахара, ягоды, немного орехов.</p>
+      </div>
+      <div class="recipe">
+        <h3>Обед</h3>
+        <p>Рыба или курица, большая порция овощей, гречка или чечевица, немного оливкового масла.</p>
+      </div>
+      <div class="recipe">
+        <h3>Ужин</h3>
+        <p>Запечённые овощи, индейка или яйца, салат. Если голодно — немного крупы.</p>
+      </div>
+      <div class="recipe">
+        <h3>Перекус при необходимости</h3>
+        <p>Яблоко с орехами, яйцо с овощами, йогурт без сахара, сыр с огурцом.</p>
+      </div>
+    </section>
+
+    <section class="section" id="plan">
+      <h2>10. План на 14 дней</h2>
+      <p>Нажмите на этап или отметьте галочку, когда выполните. Прогресс сохранится автоматически.</p>
+
+      <div class="day" data-day="d1">
+        <div class="day-header">
+          <input type="checkbox" class="day-checkbox" aria-label="Отметить выполненным">
+          <div>
+            <h3>Дни 1–2: наблюдение</h3>
+            <p>Записывайте, после какой еды появляется сонливость, голод, тяга к сладкому или усталость.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="day" data-day="d2">
+        <div class="day-header">
+          <input type="checkbox" class="day-checkbox" aria-label="Отметить выполненным">
+          <div>
+            <h3>Дни 3–4: завтрак с белком</h3>
+            <p>Уберите вариант «кофе и сладкое». Добавьте яйца, творог, рыбу, птицу или бобовые.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="day" data-day="d3">
+        <div class="day-header">
+          <input type="checkbox" class="day-checkbox" aria-label="Отметить выполненным">
+          <div>
+            <h3>Дни 5–6: овощи к каждому приёму пищи</h3>
+            <p>Не усложняйте: огурцы, зелень, салат, тушёные овощи, капуста, кабачки.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="day" data-day="d4">
+        <div class="day-header">
+          <input type="checkbox" class="day-checkbox" aria-label="Отметить выполненным">
+          <div>
+            <h3>Дни 7–8: прогулка после еды</h3>
+            <p>Начните с 10 минут после одного приёма пищи. Лучше мало, но каждый день.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="day" data-day="d5">
+        <div class="day-header">
+          <input type="checkbox" class="day-checkbox" aria-label="Отметить выполненным">
+          <div>
+            <h3>Дни 9–10: убираем сладкие напитки</h3>
+            <p>Замените их водой, травяным чаем, несладким кофе или водой с лимоном.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="day" data-day="d6">
+        <div class="day-header">
+          <input type="checkbox" class="day-checkbox" aria-label="Отметить выполненным">
+          <div>
+            <h3>Дни 11–12: спокойный ужин</h3>
+            <p>Сделайте ужин легче и раньше. Не ложитесь спать сразу после еды.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="day" data-day="d7">
+        <div class="day-header">
+          <input type="checkbox" class="day-checkbox" aria-label="Отметить выполненным">
+          <div>
+            <h3>Дни 13–14: закрепление</h3>
+            <p>Выберите 3 привычки, которые готовы оставить на постоянной основе.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section green-section" id="checklist">
+      <h2>11. Ежедневный чек-лист</h2>
+      <p>Отмечайте пункты каждый день. Нажмите «Сбросить чек-лист», чтобы начать новый день.</p>
+      <div class="section-toolbar">
+        <button class="button button-sm button-ghost" id="reset-checklist">Сбросить чек-лист</button>
+      </div>
+      <ul class="checklist" data-checklist="">
+        <li data-id="c0">Я ела белок минимум 2–3 раза в день.</li>
+        <li data-id="c1">Я добавила овощи хотя бы в 2 приёма пищи.</li>
+        <li data-id="c2">Я пила воду.</li>
+        <li data-id="c3">Я прошлась пешком минимум 10–20 минут.</li>
+        <li data-id="c4">Я не пила сладкие напитки.</li>
+        <li data-id="c5">Я не ела сладкое на голодный желудок.</li>
+        <li data-id="c6">Я легла спать без тяжёлого позднего ужина.</li>
+        <li data-id="c7">Я сделала хотя бы одну вещь для спокойствия.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="mistakes">
+      <h2>12. Частые ошибки</h2>
+      <div class="grid">
+        <div class="card">
+          <strong>Ошибка 1</strong>
+          Резко убрать всю еду и терпеть голод. Это часто заканчивается срывом.
+        </div>
+        <div class="card">
+          <strong>Ошибка 2</strong>
+          Есть только фрукты и каши без белка. Сытость будет короткой.
+        </div>
+        <div class="card">
+          <strong>Ошибка 3</strong>
+          Думать, что нужно сразу тренироваться тяжело. Начните с ходьбы.
+        </div>
+        <div class="card">
+          <strong>Ошибка 4</strong>
+          Спать по 5 часов и ждать стабильного аппетита.
+        </div>
+        <div class="card">
+          <strong>Ошибка 5</strong>
+          Пытаться сделать идеально. Важно не идеально, а регулярно.
+        </div>
+        <div class="card">
+          <strong>Ошибка 6</strong>
+          Забывать про врача, если есть диагнозы или лекарства.
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft" id="formula">
+      <h2>13. Мягкая формула успеха</h2>
+      <p class="quote">
+        Белок + овощи + спокойный гарнир + движение + сон = тело лучше использует энергию.
+      </p>
+      <p>
+        Не нужно менять жизнь за один день. Начните с завтрака, прогулки и воды.
+        Через 2 недели добавьте силовые упражнения, более ранний ужин и регулярный сон.
+      </p>
+    </section>
+
+    <section class="section green-section" id="final">
+      <h2>Финальное напутствие</h2>
+      <p>
+        Восстановление — это не наказание, не запреты и не борьба с собой.
+        Это возвращение к телу, которое получает еду, движение, отдых и заботу.
+      </p>
+      <p>
+        Начните спокойно. Один приём пищи. Одна прогулка. Один вечер без переедания.
+        Именно из таких маленьких действий складывается большой результат.
+      </p>
+      <a href="file:///C:/Users/User/Desktop/%D0%9A%D0%A3%D0%A0%D0%A1/index.html#start" class="button" style="margin-top: 12px;">Вернуться к началу</a>
+    </section>
+
+    <footer class="footer">
+      <p><strong>Гайд подготовлен для образовательных целей.</strong></p>
+      <p>Перед изменением питания, нагрузки или режима лечения консультируйтесь со специалистом.</p>
+    </footer>
+
+  </div>
+
+  <script src="./Гайд_ Восстановление чувствительности к инсулину_files/app.js"></script>
+  <script>
+    (function () {
+      var btn = document.getElementById("theme-btn");
+      if (!btn) return;
+
+      function currentTheme() {
+        return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      }
+
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+          btn.textContent = "☀️";
+          btn.setAttribute("aria-label", "Включить светлую тему");
+          btn.title = "Светлая тема";
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+          btn.textContent = "🌙";
+          btn.setAttribute("aria-label", "Включить тёмную тему");
+          btn.title = "Тёмная тема";
+        }
+        localStorage.setItem("insulin-guide-theme", theme);
+      }
+
+      applyTheme(currentTheme());
+
+      btn.addEventListener("click", function () {
+        applyTheme(currentTheme() === "dark" ? "light" : "dark");
+      });
+    })();
+  </script>
+
+
+</body></html>
